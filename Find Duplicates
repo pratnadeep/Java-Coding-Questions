@@ -1,0 +1,28 @@
+import java.util.*;
+
+public class Q4 {
+    // Your method to find duplicate characters
+    public static  String duplicates(String s) {
+        // Map stores: Character -> How many times it appeared
+       Map<Character,Integer> map=new HashMap<>();
+       for(char ch: s.toCharArray()){
+           map.put(ch,(int)map.getOrDefault(ch,0)+1);
+       }
+       StringBuilder sb= new StringBuilder();
+       for(Map.Entry<Character,Integer>m: map.entrySet()){
+           if(m.getValue()>1){
+               sb.append(m.getKey());
+           }
+       }
+       return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        String test = "programming";
+        
+        String result = Q4.duplicates(test);
+        
+        System.out.println("Original String: " + test);
+        System.out.println("Duplicate Characters: " + result);
+    }
+}
